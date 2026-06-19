@@ -49,9 +49,12 @@ def main():
     print(f"체크포인트 로드: {args.checkpoint} (step={agent.step_count})")
 
     if args.record:
+        from datetime import datetime
+
+        timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
         record_env = make_env(render_mode="rgb_array")
         record_env = gym.wrappers.RecordVideo(
-            record_env, video_folder="runs/videos", name_prefix="eval"
+            record_env, video_folder="runs/videos", name_prefix=f"eval-{timestamp}"
         )
         state, _ = record_env.reset()
         episode_reward = 0.0
